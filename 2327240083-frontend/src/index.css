@@ -1,0 +1,26 @@
+:root { --plum: #4b2142; --bg: #f3f6f4; --ink: #241c22; --line: #c9d3ce; --red: #a52038; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Figtree, sans-serif; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 24px; background: var(--plum); }
+header a, header .link { color: #fff; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+nav a.active { border-bottom: 2px solid #fff; }
+.brand, h1, h2 { font-family: Marcellus, serif; font-weight: 400; }
+.brand { font-size: 1.4rem; }
+main { max-width: 680px; margin: 0 auto; padding: 24px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.menu { list-style: none; padding: 0; }
+.menu li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: baseline; gap: 8px; }
+.row h2 { margin: 0; font-size: 1.35rem; }
+.dots { flex: 1; border-bottom: 2px dotted var(--line); }
+.menu p { margin: 4px 0; }
+.menu a { color: var(--plum); margin-right: 14px; }
+form { display: grid; gap: 12px; max-width: 420px; }
+label { display: grid; gap: 4px; }
+.check { display: flex; gap: 8px; }
+input, select, button, .button { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; }
+button, .button { background: var(--plum); color: #fff; border-color: var(--plum); cursor: pointer; text-decoration: none; }
+button:disabled { opacity: .4; cursor: default; }
+.link { background: none; border: 0; padding: 0; color: var(--plum); }
+.danger, .error { color: var(--red); }
