@@ -24,3 +24,16 @@ button, .button { background: var(--plum); color: #fff; border-color: var(--plum
 button:disabled { opacity: .4; cursor: default; }
 .link { background: none; border: 0; padding: 0; color: var(--plum); }
 .danger, .error { color: var(--red); }
+.menu .button { display: inline-block; color: #fff; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: #fff; color: var(--ink); border-color: var(--line); }
+.chip[aria-pressed="true"] { background: var(--plum); color: #fff; }
+.nota { max-width: 340px; margin: 24px 0; padding: 20px; background: #fff; border: 1px dashed var(--ink); font-family: monospace; text-align: center; }
+.nota hr { border: 0; border-top: 1px dashed var(--ink); }
+.nota hr + p, .nota p:has(span) { display: flex; justify-content: space-between; gap: 12px; text-align: left; }
+@media print {
+  body * { visibility: hidden; }
+  .nota, .nota * { visibility: visible; }
+  .nota { position: absolute; top: 0; left: 0; }
+  .nota button { display: none; }
+}

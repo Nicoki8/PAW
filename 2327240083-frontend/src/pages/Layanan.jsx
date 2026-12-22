@@ -11,6 +11,7 @@ export default function Layanan() {
   const muat = () =>
     api.get("/salon-services", { params: { ...filter, limit: 5 } })
       .then((res) => {
+        // halaman jadi kosong setelah hapus: mundur satu halaman
         if (!res.data.data.length && filter.page > 1) setFilter({ ...filter, page: filter.page - 1 });
         else setHasil(res.data);
       })
@@ -50,7 +51,7 @@ export default function Layanan() {
           <option value="desc">Menurun</option>
           <option value="asc">Menaik</option>
         </select>
-        {user && <Link className="button" to="/layanan/tambah">Tambah layanan</Link>}
+        {user?.role === "admin" && <Link className="button" to="/layanan/tambah">Tambah layanan</Link>}
       </div>
       {pesan && <p role="status">{pesan}</p>}
       {!hasil ? <p>Memuat…</p> : !hasil.data.length ? <p>Belum ada layanan pada kategori ini.</p> : (
@@ -66,7 +67,8 @@ export default function Layanan() {
                   {s.kategori}, {s.durasiMenit} menit, {s.tersedia ? "tersedia" : "tidak tersedia"}.
                   {" "}Staf: {s.stafTersedia.map((x) => x.namaStaf).join(", ") || "belum ada"}
                 </p>
-                {user && <Link to={`/layanan/${s._id}/edit`}>Ubah</Link>}
+                {user?.role === "admin" && <Link to={`/layanan/${s._id}/edit`}>Ubah</Link>}
+                {user?.role !== "admin" && s.tersedia && <Link className="button" to={`/transaksi?layanan=${s._id}`}>Pilih layanan</Link>}
                 {user?.role === "admin" && <button className="link danger" onClick={() => hapus(s)}>Hapus</button>}
               </li>
             ))}

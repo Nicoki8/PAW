@@ -9,6 +9,7 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [pesan, setPesan] = useState("");
 
+  // name "alamat.kota" memperbarui state bersarang
   const ubah = (e) => {
     const { name, value } = e.target;
     const [induk, anak] = name.split(".");

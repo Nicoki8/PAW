@@ -24,6 +24,7 @@ router.post("/register", async (req, res) => {
     const { nama, email, password, alamat } = req.body || {};
     if (!nama || !email || !alamat?.kota || typeof password !== "string" || password.length < 6)
       return kirim(res, 400, "Nama, email, kota, dan password (min. 6 karakter) wajib diisi");
+    // role sengaja tidak diambil dari body agar tidak bisa mendaftar sebagai admin
     await User.create({ nama, email, alamat, password: await bcrypt.hash(password, 10) });
     kirim(res, 201, "Registrasi berhasil");
   } catch (e) {
@@ -50,7 +51,7 @@ const wajibLogin = (req, res, next) => {
 };
 
 const khususAdmin = (req, res, next) =>
-  req.user.role === "admin" ? next() : kirim(res, 403, "Hanya admin yang boleh menghapus");
+  req.user.role === "admin" ? next() : kirim(res, 403, "Hanya admin yang boleh melakukan ini");
 
 const seedAdmin = async () => {
   const email = process.env.ADMIN_EMAIL || "admin@salon.com";
